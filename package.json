@@ -1,0 +1,54 @@
+{
+  "name": "consensus_monitor",
+  "version": "0.1.0",
+  "description": "Local-first open-source analyst consensus monitor for CN (A-share), HK, and US equities.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "cmon": "./dist/server/server/cli.js",
+    "consensus-monitor": "./dist/server/server/cli.js"
+  },
+  "scripts": {
+    "dev:server": "node --no-warnings=ExperimentalWarning --import tsx --watch src/server/index.ts",
+    "dev:web": "vite",
+    "build:web": "vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build": "npm run build:web && npm run build:server",
+    "start": "node --no-warnings=ExperimentalWarning dist/server/server/index.js",
+    "cli": "node --no-warnings=ExperimentalWarning --import tsx src/server/cli.ts",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "test": "vitest run",
+    "tui": "node --no-warnings=ExperimentalWarning --import tsx src/tui/index.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "cheerio": "^1.0.0",
+    "commander": "^13.1.0",
+    "echarts": "^5.6.0",
+    "hono": "^4.6.20",
+    "lucide-react": "^0.475.0",
+    "node-cron": "^3.0.3",
+    "opencc-js": "^1.4.2",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "undici": "^7.3.0",
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/node": "^22.13.4",
+    "@types/node-cron": "^3.0.11",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.9",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.1",
+    "vitest": "^3.0.7"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

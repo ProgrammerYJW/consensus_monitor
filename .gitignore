@@ -1,0 +1,15 @@
+node_modules/
+dist/
+data/
+*.db
+*.db-shm
+*.db-wal
+.env
+.DS_Store
+Thumbs.db
+.idea/
+
+# 离线种子数据生成脚本（Python，非 TS 运行时/构建依赖，不上传 GitHub）
+scripts/*.py
+__pycache__/
+*.pyc

@@ -1,0 +1,11 @@
+services:
+  consensus_monitor:
+    build: .
+    container_name: consensus_monitor
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18688:18688"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - TZ=Asia/Shanghai
